@@ -1,8 +1,7 @@
 import mysql.connector
-from mysql.connector.cursor import MySQLCursorDict
 from contextlib import contextmanager
 from .config import settings
-from .models import ActivityCreate, ParticipantLogin, ActivityUpdate
+from .models import ActivityCreate, ActivityUpdate
 from datetime import datetime, timedelta
 import uuid
 import haversine as hs
@@ -167,7 +166,7 @@ def create_participant(db, student_id: str, name: str):
         new_id = cursor.lastrowid
         cursor.close()
         return {"id": new_id, "student_id": student_id, "name": name}
-    except mysql.connector.Error as err:
+    except mysql.connector.Error:
         db.rollback()
         cursor.close()
         # 可能是学号重复，返回 None 让主逻辑处理
