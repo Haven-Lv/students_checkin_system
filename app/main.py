@@ -1,7 +1,7 @@
-from fastapi import FastAPI, Depends, HTTPException, status, APIRouter, Response
+from fastapi import FastAPI, Depends, HTTPException, status, APIRouter
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import JSONResponse, StreamingResponse
-from datetime import timedelta, datetime
+from datetime import datetime
 import io
 import qrcode # 确保已安装 qrcode[pil]
 import smtplib
@@ -377,7 +377,7 @@ async def login_with_email(req: models.StudentLogin):
                 # 注册时传入 admin_id
                 db_utils.register_student_with_email(db, req.student_id, req.name, req.email, target_admin_id)
                 student = db_utils.get_participant_by_email_and_admin(db, req.email, target_admin_id)
-            except Exception as e:
+            except Exception:
                 raise HTTPException(status_code=500, detail="注册失败")
 
         # 5. 生成 Token (Payload 中放入学号 student_id 和 admin_id)
